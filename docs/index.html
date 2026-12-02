@@ -1,0 +1,279 @@
+<!-- 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tessera · forecasts you can audit</title>
+<meta name="description" content="Open-source research trading terminal: four models answer six questions about every market every five minutes, every answer is scored against what happened, and only what survives is traded. Live demo in your browser.">
+<meta property="og:title" content="Tessera · forecasts you can audit">
+<meta property="og:description" content="Calibrated market forecasts, scored in public, on live data. Open source.">
+<meta property="og:image" content="https://alijaipuri.github.io/tessera/img/terminal.png">
+<meta name="theme-color" content="#090d15">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css?v=9">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Tessera">
+    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(45 16 16)"><rect x="6" y="6" width="9" height="9" fill="#b8975e"/><rect x="17.5" y="6.5" width="8" height="8" fill="none" stroke="#b8975e"/><rect x="6.5" y="17.5" width="8" height="8" fill="none" stroke="#b8975e"/><rect x="17.5" y="17.5" width="8" height="8" fill="none" stroke="#b8975e"/></g></svg>
+    <span>TESSERA</span>
+  </a>
+  <nav>
+    <a href="#demo">Live demo</a><a href="#watch">Video</a><a href="#record">Track record</a><a href="#tour">Tour</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#start">Get started</a><a href="guide.html">Guidebook</a>
+  </nav>
+  <div class="nav-r">
+    <a class="ghost livenav" id="ltNav" href="#download" target="_blank" rel="noopener" hidden><i></i>Live terminal</a>
+    <a class="ghost" href="https://github.com/alijaipuri/tessera" rel="noopener">GitHub</a>
+    <a class="cta" href="#download">Download</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================================================================ hero -->
+  <section class="hero">
+    <div class="hero-l">
+      <p class="eyebrow">Open-source research terminal · live market data</p>
+      <h1>Forecasts you can audit.</h1>
+      <p class="lede">Every five minutes, Tessera asks four models six questions about every market it watches. An hour later the market answers, and every forecast is scored against a simple baseline, in public. It trades only what holds up, and it tells you when nothing does.</p>
+      <div class="ctas">
+        <a class="cta big" href="#download">Download the app</a>
+        <a class="ghost big" href="#demo">Open the live demo</a>
+        <a class="ghost big" href="#watch">Watch it run</a>
+      </div>
+      <p class="fine">Free and open source (MIT) · macOS and Windows app, or in your browser · paper trading by default</p>
+    </div>
+    <aside class="hero-r" aria-label="Published track record">
+      <div class="hcard">
+        <div class="hk">Published track record</div>
+        <div class="hrow"><span id="hWin">—</span><small>independent forecast windows scored</small></div>
+        <div class="hrow"><span id="hSkill">—</span><small>skill over base rates, bracket question, 90% CI <b id="hCi"></b></small></div>
+        <div class="hrow"><span id="hEvo">—</span><small>model variants tested by the self-improvement loop, <b id="hProm"></b> promoted</small></div>
+        <div class="hrow"><span id="hDir">0</span><small>skill at calling direction. It says so.</small></div>
+        <div class="hfoot" id="hAsOf">loading snapshot…</div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ================================================================ live demo -->
+  <section id="demo" class="band">
+    <div class="sec-h">
+      <h2>The live demo</h2>
+      <p>Real prices, streaming into your browser now. Pick a market to see its chart and what the models have earned on it.</p>
+    </div>
+    <div class="demo">
+      <div class="d-watch">
+        <div class="d-h"><span>Market</span><span>Last</span><span>24h</span></div>
+        <div id="dWatch"><div class="muted pad">Connecting to the exchange…</div></div>
+        <div class="d-src" id="dSrc"></div>
+      </div>
+      <div class="d-main">
+        <div class="d-inst">
+          <div><h3 id="dSym">—</h3><div class="muted" id="dSub"></div></div>
+          <div class="d-px"><div id="dLast">—</div><div id="dChg" class="muted"></div></div>
+          <div class="seg" id="dTf"><button data-tf="5" class="on">5m</button><button data-tf="60">1h</button><button data-tf="240">4h</button></div>
+        </div>
+        <div id="dChart"></div>
+        <div class="attrib">Charts by <a href="https://www.tradingview.com/lightweight-charts/" rel="noopener">TradingView Lightweight Charts™</a></div>
+      </div>
+      <div class="d-side">
+        <h4>What the models have earned here</h4>
+        <div id="dRec" class="muted">—</div>
+        <h4 style="margin-top:22px">Paper trades on this market</h4>
+        <div id="dTr" class="muted">—</div>
+      </div>
+    </div>
+    <p class="note">Prices are live from Bybit's public API (Coinbase when Bybit isn't available in your country). Model statistics come from the published snapshot of <span class="asof"></span>; the full terminal computes them live. Nothing here is investment advice.</p>
+  </section>
+
+
+  <!-- ================================================================ video -->
+  <section id="watch">
+    <div class="sec-h">
+      <h2>See it running</h2>
+      <p>A recorded walk through the full terminal: live markets, an on-demand forecast, the scoring, the self-improvement loop, live microstructure, a backtest and the exchange simulator. Pick a chapter to jump to it.</p>
+    </div>
+    <div class="watch">
+      <div class="vwrap">
+        <video id="vid" controls muted playsinline preload="metadata" poster="video/poster.jpg">
+          <source src="video/tessera-demo.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="video/tessera-demo.mp4">Download it</a> instead.
+        </video>
+      </div>
+      <ol class="vch" id="vCh"></ol>
+    </div>
+    <p class="note">Recorded on 15 December 2026 from a local install running on live Bybit data, with no exchange keys configured. No sound.</p>
+  </section>
+
+  <!-- ================================================================ track record -->
+  <section id="record">
+    <div class="sec-h">
+      <h2>The track record</h2>
+      <p>Skill is the improvement over the base rates each model was shown, with a 90% bootstrap interval, measured only on windows the model had never seen. Positive and clear of zero means the forecast earned its keep.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Skill by model and question</h3>
+        <div style="overflow:auto"><table class="tbl" id="rTbl"></table></div>
+        <p class="note">Direction isn't forecastable at one hour with these features, and every model says so. The skill lives in the volatility-shaped questions.</p>
+      </div>
+      <div class="card">
+        <h3>Calibration · <span id="rQlab">long bracket</span> <span class="legend"><i class="ln" style="background:var(--blue)"></i>EVO forecasts <i class="dash"></i>perfect calibration</span></h3>
+        <div class="seg small" id="rQ"></div>
+        <canvas id="rRel" height="300"></canvas>
+        <p class="note">When the model says 30%, it should happen about 30% of the time. Dot size is the number of forecasts.</p>
+      </div>
+      <div class="card">
+        <h3>Paper trading, strict mode</h3>
+        <div class="kpis" id="rKpi"></div>
+        <canvas id="rEq" height="220"></canvas>
+        <p class="note" id="rTrNote"></p>
+      </div>
+      <div class="card">
+        <h3>Self-improvement</h3>
+        <p class="note" style="margin-top:0">Each day the current best model is mutated into challengers that run in shadow on the same live bars. A challenger is promoted only if it wins a paired bootstrap test corrected for every idea ever tried, so the more it experiments, the stronger the proof it needs.</p>
+        <div class="lineage" id="rEvo"></div>
+      </div>
+    </div>
+    <div class="card verify">
+      <div>
+        <h3>A record that can't be quietly edited</h3>
+        <p class="note">Every forecast issued live is written to a SHA-256 hash chain at the moment it's made, an hour before its outcome. Changing any past forecast breaks every hash after it. The terminal can re-verify the whole chain in one click.</p>
+      </div>
+      <div class="chain"><div class="muted">Latest published head</div><code id="rHead">—</code><div class="muted" id="rHeadN"></div></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ tour -->
+  <section id="tour" class="band">
+    <div class="sec-h"><h2>A walk through the terminal</h2><p>Fourteen screens: markets, forecasting, validation, microstructure, an options desk, execution research and a strategy lab.</p></div>
+    <div class="tour">
+      <div class="chapters" id="tCh"></div>
+      <figure><img id="tImg" src="img/terminal.png" alt="Tessera terminal" loading="lazy"><figcaption id="tCap"></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ================================================================ how -->
+  <section id="how">
+    <div class="sec-h"><h2>A loop that runs on every closed bar</h2></div>
+    <ol class="steps">
+      <li><b>Ask</b><span>Four models (logistic, gradient boosting, an ensemble and a self-evolving champion) answer six questions for every market: direction, two stop-and-target brackets, a big move, mean reversion and the shape of the return.</span></li>
+      <li><b>Score</b><span>An hour later the market answers. Each forecast is scored with proper scoring rules against the base rate it was shown, only on independent windows, with bootstrap confidence intervals.</span></li>
+      <li><b>Prove</b><span>A market is traded only once its skill interval sits clear of zero, and only while a drift detector says the edge is still there. Costs, funding and slippage are charged in full.</span></li>
+      <li><b>Act</b><span>Validated edges are traded on paper, or on Bybit's demo and testnet accounts. Everything is logged, audited and hash-chained.</span></li>
+    </ol>
+    <div class="desks">
+      <div><b>Microstructure</b><span>Five exchanges streamed live: who moves first, order-flow imbalance, queue model, Kyle's λ, VPIN, Hawkes.</span></div>
+      <div><b>Options desk</b><span>A live implied-vol surface: SVI smiles, the 25Δ desk grid, forward vols, arbitrage checks and the market-implied distribution.</span></div>
+      <div><b>Risk gateway</b><span>Ten pre-trade checks every order passes, outside the strategy: price collar, fat finger, throttle, stale data, daily-loss kill.</span></div>
+      <div><b>Execution</b><span>Smart order routing across live order books and Almgren–Chriss schedules calibrated to them.</span></div>
+      <div><b>Strategy lab</b><span>Backtests with the statistics that catch overfitting: deflated Sharpe, PBO, walk-forward, capacity.</span></div>
+      <div><b>Forecast arena</b><span>The same scoring applied to weather services and prediction-market crowds.</span></div>
+      <div><b>Native core</b><span>A C++ order book, benchmarked at about 42 ns per operation against the Python version.</span></div>
+      <div><b>Exchange simulator</b><span>An agent-based market with an ITCH 5.0 feed and a GLFT market maker to experiment with.</span></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ safety -->
+  <section id="safety" class="band">
+    <div class="sec-h"><h2>Built to learn, not to risk your savings</h2></div>
+    <div class="cards3">
+      <div class="card"><h3>Paper first</h3><p>Tessera starts by watching and paper trading. Automatic trading is off until you switch it on, and a kill switch closes everything.</p></div>
+      <div class="card"><h3>Demo and testnet only</h3><p>Orders can only go to Bybit's demo-funds and testnet servers. The code refuses every other address, so it can't touch a real-money account.</p></div>
+      <div class="card"><h3>Your keys stay with you</h3><p>API keys are stored on your own machine with owner-only permissions and never sent to the browser. Accounts, roles and an audit log come built in.</p></div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================ download -->
+  <section id="download">
+    <div class="sec-h">
+      <h2>Download the app</h2>
+      <p>The full terminal for macOS and Windows, and a companion app for your phone. On a computer, Tessera installs, opens, and on first launch downloads three weeks of market history and trains its models while you watch.</p>
+    </div>
+
+    <div class="liveterm" id="liveTerm">
+      <div><h4>Use the full terminal in your browser <span class="tag" id="ltTag">checking…</span></h4>
+        <p id="ltSub">The complete terminal, live: every screen, the self-improving models and the paper-trading forward test. Read-only for visitors; nothing to install.</p></div>
+      <a class="ltbtn" id="ltBtn" href="#" target="_blank" rel="noopener" hidden>Open the live terminal</a>
+    </div>
+
+    <div class="oneline">
+      <div class="ol-h"><h4>Install in one line <span class="tag">recommended</span></h4><p>Installs the latest release straight from GitHub after checking its checksum, so macOS and Windows open it without the "can't be checked" warning. Paste into Terminal (Mac) or PowerShell (Windows).</p></div>
+      <div class="ol-cmd" data-os="mac"><span>macOS</span><code>curl -fsSL https://alijaipuri.github.io/tessera/install.sh | bash</code><button class="copy">Copy</button></div>
+      <div class="ol-cmd" data-os="win"><span>Windows</span><code>irm https://alijaipuri.github.io/tessera/install.ps1 | iex</code><button class="copy">Copy</button></div>
+      <p class="ol-foot">Read the scripts first if you like: <a href="install.sh">install.sh</a> · <a href="install.ps1">install.ps1</a>. They only download from this project's GitHub releases.</p>
+    </div>
+
+    <h4 class="dl-h">Desktop</h4>
+    <div class="dl">
+      <a class="dlc" data-os="mac-arm" href="https://github.com/alijaipuri/tessera/releases/latest/download/Tessera-mac-arm64.dmg"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.1zM13.9 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4z"/></svg><b>macOS · Apple Silicon</b><span>M1 and later · .dmg</span><em>Download</em></a>
+      <a class="dlc" data-os="mac-intel" href="https://github.com/alijaipuri/tessera/releases/latest/download/Tessera-mac-x64.dmg"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.1zM13.9 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4z"/></svg><b>macOS · Intel</b><span>Intel Macs · .dmg</span><em>Download</em></a>
+      <a class="dlc" data-os="win" href="https://github.com/alijaipuri/tessera/releases/latest/download/Tessera-win-x64.exe"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M3 5.1 10.4 4v7.1H3zm8.3-1.2L21 2.5v8.6h-9.7zM3 12h7.4v7.1L3 18zm8.3 0H21v8.6l-9.7-1.4z"/></svg><b>Windows 10 / 11</b><span>64-bit · installer .exe</span><em>Download</em></a>
+    </div>
+
+    <h4 class="dl-h">Phone</h4>
+    <div class="dl">
+      <a class="dlc" data-os="android" href="https://github.com/alijaipuri/tessera/releases/latest/download/Tessera-android.apk"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5l1.7-3a.4.4 0 0 0-.7-.4l-1.8 3.1A10.6 10.6 0 0 0 12 8.2c-1.7 0-3.3.4-4.8 1L5.4 6.1a.4.4 0 1 0-.7.4l1.7 3A9.9 9.9 0 0 0 1.5 17h21a9.9 9.9 0 0 0-4.9-7.5zM7 14.4a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg><b>Android</b><span>Android 7 and later · .apk</span><em>Download</em></a>
+      <a class="dlc" data-os="ios" href="app/"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.1zM13.9 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4z"/></svg><b>iPhone &amp; iPad</b><span>Open in Safari › Share › Add to Home Screen</span><em>Open the app</em></a>
+      <a class="dlc" data-os="web" href="app/"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><b>Any phone or browser</b><span>The same app on the web, installable</span><em>Open the web app</em></a>
+    </div>
+
+    <div class="dl-notes">
+      <div><h4>"Tessera can't be opened"?</h4>
+        <p>The downloads aren't signed with a paid Apple or Microsoft certificate yet, so a file downloaded in a browser gets a one-time warning. The one-line installer avoids it. Already downloaded? <b>macOS:</b> open it once, then System Settings › Privacy &amp; Security › <i>Open Anyway</i>, or run <code>xattr -dr com.apple.quarantine /Applications/Tessera.app</code>. <b>Windows:</b> <i>More info › Run anyway</i>.</p></div>
+      <div><h4>The phone app</h4>
+        <p>Live markets, the options volatility desk (smile, term structure, "chance it ends above X") and the published track record. On Android, allow installs from your browser when asked. The iPhone app installs from Safari; a native .ipa for AltStore or Sideloadly is on the <a href="https://github.com/alijaipuri/tessera/releases/latest">releases page</a>.</p></div>
+      <div><h4>Your data stays yours</h4>
+        <p>Models, settings, exchange keys and trades live in a private folder in your user account, never inside the app. The engine only listens to this computer and stops when you close the window. Checksums for every file are on the <a href="https://github.com/alijaipuri/tessera/releases">releases page</a>.</p></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ start -->
+  <section id="start" class="band">
+    <div class="sec-h"><h2>Other ways to run it</h2><p>Prefer not to install an app? Run the same terminal in a cloud machine GitHub lends you, from source, or on a server for a team.</p></div>
+    <div class="cards3 start">
+      <div class="card">
+        <div class="tag">Easiest · nothing to install</div>
+        <h3>In your browser</h3>
+        <p>GitHub Codespaces builds Tessera in a cloud machine, trains the models on the last three weeks (about 5 minutes) and opens the terminal in a new tab. Free with a GitHub account, within GitHub's monthly allowance.</p>
+        <a class="cta" href="https://codespaces.new/alijaipuri/tessera?quickstart=1" rel="noopener">Open in Codespaces</a>
+      </div>
+      <div class="card">
+        <div class="tag">On your computer</div>
+        <h3>With Python</h3>
+<pre><code>git clone https://github.com/alijaipuri/tessera
+cd tessera
+pip install -r requirements.txt
+python -m tessera harness backfill --days 21
+python -m tessera serve</code></pre>
+        <p>Then open <code>http://localhost:8000</code>.</p>
+      </div>
+      <div class="card">
+        <div class="tag">On a server</div>
+        <h3>With Docker</h3>
+<pre><code>docker compose up -d --build
+docker compose run --rm tessera \
+  python -m tessera harness backfill --days 21
+docker compose run --rm tessera \
+  python -m tessera user add you --role admin</code></pre>
+        <p>Sign-in, roles and invite codes are built in. Put HTTPS in front before sharing it.</p>
+      </div>
+    </div>
+    <p class="note center">Live data comes from public exchange APIs, some of which aren't available in every country (Bybit isn't available in the US, for example).</p>
+  </section>
+</main>
+
+<footer>
+  <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(45 16 16)"><rect x="6" y="6" width="9" height="9" fill="#b8975e"/><rect x="17.5" y="6.5" width="8" height="8" fill="none" stroke="#b8975e"/><rect x="6.5" y="17.5" width="8" height="8" fill="none" stroke="#b8975e"/><rect x="17.5" y="17.5" width="8" height="8" fill="none" stroke="#b8975e"/></g></svg><span>TESSERA</span></div>
+  <p>Open-source research software. Paper, demo and testnet trading only. Nothing here is financial advice.</p>
+  <p><a href="https://github.com/alijaipuri/tessera">GitHub</a> · <a href="https://github.com/alijaipuri/tessera/blob/main/LICENSE">MIT licence</a></p>
+</footer>
+
+<div class="tip" id="tip"></div>
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script src="site.js?v=9"></script>
+</body>
+</html>
